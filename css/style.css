@@ -1,0 +1,181 @@
+body::before {
+  content: '';
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 40% 40%, 
+    rgba(255,255,255,0.15), 
+    rgba(255,255,255,0.02), 
+    transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  top: -10%;
+  left: -10%;
+  animation: liquidFloat 8s ease-in-out infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at 60% 60%, 
+    rgba(180,220,255,0.12), 
+    rgba(200,180,255,0.03), 
+    transparent 70%);
+  border-radius: 50%;
+  filter: blur(70px);
+  bottom: -10%;
+  right: -5%;
+  animation: liquidFloat 10s ease-in-out infinite reverse;
+}
+
+@keyframes liquidFloat {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1);
+    border-radius: 50%;
+  }
+  25% { 
+    transform: translate(30px, -40px) scale(1.1);
+    border-radius: 45% 55% 55% 45%;
+  }
+  50% { 
+    transform: translate(-20px, 30px) scale(0.95);
+    border-radius: 55% 45% 45% 55%;
+  }
+  75% { 
+    transform: translate(-40px, -20px) scale(1.05);
+    border-radius: 50% 50% 45% 45%;
+  }
+}
+
+body {
+  background: #0a0a0f;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 1;
+}
+
+.hello {
+  color: rgba(255, 255, 255, 0.894);
+  font-family: monospace;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.287);
+  border-radius: 20px;
+  padding: 30px 50px;
+  width: 300px;
+  box-shadow: 
+    inset 0 0 30px rgba(255,255,255,0.02),
+    0 20px 50px rgba(0,0,0,0.4);
+  animation: cardFloat 4s ease-in-out infinite;
+}
+
+.currentmusic {
+  color: rgba(255, 255, 255, 0.894);
+  font-family: monospace;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.287);
+  border-radius: 40px;
+  padding: 20px 40px;
+  width: 350px;
+  box-shadow: 
+    inset 0 0 20px rgba(255,255,255,0.02),
+    0 20px 40px rgba(0,0,0,0.4);
+  animation: cardFloat 4s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.neon-line {
+  position: fixed;
+  width: 120%;
+  height: 1px;
+  background: rgba(245, 169, 184, 0.5);
+  box-shadow: 
+    0 0 5px rgba(245, 169, 184, 0.6),
+    0 0 15px rgba(245, 169, 184, 0.4),
+    0 0 30px rgba(245, 169, 184, 0.2);
+  z-index: 0;
+  animation: neonDrift 8s ease-in-out infinite;
+}
+
+.neon-line.top {
+  top: 25%;
+  left: -10%;
+  transform: rotate(-5deg);
+}
+
+.neon-line.bottom {
+  bottom: 30%;
+  left: -10%;
+  transform: rotate(3deg);
+  background: rgba(91, 206, 250, 0.5);
+  box-shadow: 
+    0 0 5px rgba(91, 206, 250, 0.6),
+    0 0 15px rgba(91, 206, 250, 0.4),
+    0 0 30px rgba(91, 206, 250, 0.2);
+  animation-delay: 1s;
+}
+
+@keyframes neonDrift {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: rotate(-5deg) translateX(0);
+  }
+  25% {
+    opacity: 0.7;
+  }
+  50% { 
+    opacity: 0.4;
+    transform: rotate(-3deg) translateX(20px);
+  }
+  75% {
+    opacity: 0.8;
+  }
+}
+
+.neon-glow-bottom-right {
+  position: center;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, 
+    rgba(169, 187, 245, 0.549), 
+    rgba(13, 175, 239, 0.401), 
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+  animation: neonPulse 4s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
